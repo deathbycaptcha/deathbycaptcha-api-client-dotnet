@@ -67,9 +67,12 @@ leaves through a different one.
 - The snippets do not know how ZennoPoster renders a page; the wiring is
   yours.
 - reCAPTCHA v3 needs an `action` and a `min_score` that match the site.
-- The library targets `net6.0`, `net8.0` and `net10.0`. If your
-  ZennoPoster runs on .NET Framework, check that it can load assemblies
-  for one of those targets (**verify** the runtime your version uses).
+- The package ships `netstandard2.0` alongside `net6.0`, `net8.0` and
+  `net10.0` (since 4.7.2), and ZennoPoster's .NET Framework 4.8 loads
+  the `netstandard2.0` build: add the `DeathByCaptcha` NuGet package to
+  the project and the snippets compile as they are. The snippets build
+  their parameters with `SimpleJson`, which travels inside the client,
+  so no other package is needed.
 
 ## Tests
 

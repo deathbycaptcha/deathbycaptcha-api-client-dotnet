@@ -244,7 +244,7 @@ This repository already includes SDK-style .NET projects for the library and exa
 - C# examples: `DBC_Examples/DBC_Examples.csproj`
 - VB examples: `DBC_Examples_VB/DBC_Examples_VB.vbproj`
 
-**Target frameworks:** `net6.0`, `net8.0`, `net10.0` — prefer `net10.0` for regular development.
+**Target frameworks:** `netstandard2.0`, `net6.0`, `net8.0`, `net10.0` — prefer `net10.0` for regular development. The `netstandard2.0` build exists for .NET Framework consumers, such as ZennoPoster projects on `net48`.
 
 **Canonical dotnet CLI commands:**
 

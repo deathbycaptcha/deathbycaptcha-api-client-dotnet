@@ -53,6 +53,22 @@ namespace DeathByCaptcha
             }
         }
 
+        /**
+         * Multipart boundary: hex of a SHA1 of the current moment.
+         * SHA1.HashData and Convert.ToHexString are .NET 5+; the instance
+         * API and BitConverter produce the same uppercase hex on
+         * netstandard2.0, which is what a .NET Framework consumer loads.
+         */
+        private static string CreateBoundary()
+        {
+            using (SHA1 sha1 = SHA1.Create())
+            {
+                byte[] hash = sha1.ComputeHash(
+                    Encoding.ASCII.GetBytes(DateTime.Now.ToString("G")));
+                return BitConverter.ToString(hash).Replace("-", string.Empty);
+            }
+        }
+
         private System.Net.Http.HttpClient GetOrCreateHttpClient()
         {
             if (null == _httpClient
@@ -76,8 +92,12 @@ namespace DeathByCaptcha
 
                 if (this.AcceptAnyServerCertificate)
                 {
+                    // The same acceptance as
+                    // HttpClientHandler.DangerousAcceptAnyServerCertificateValidator,
+                    // which netstandard2.0 does not have: a lambda works
+                    // on every target and behaves identically.
                     handler.ServerCertificateCustomValidationCallback =
-                        HttpClientHandler.DangerousAcceptAnyServerCertificateValidator;
+                        (message, certificate, chain, errors) => true;
                 }
 
                 _httpClient = new System.Net.Http.HttpClient(handler);
@@ -291,9 +311,7 @@ namespace DeathByCaptcha
          */
         public override Captcha Upload(byte[] img, Hashtable ext_data = null)
         {
-            string boundary = Convert.ToHexString(
-                SHA1.HashData(Encoding.ASCII.GetBytes(DateTime.Now.ToString("G")))
-            );
+            string boundary = CreateBoundary();
 
             Hashtable args = this.Credentials;
             args["swid"] = Convert.ToString(Client.SoftwareVendorId);
@@ -388,9 +406,7 @@ namespace DeathByCaptcha
          */
         public override Captcha Upload(Hashtable ext_data)
         {
-            string boundary = Convert.ToHexString(
-                SHA1.HashData(Encoding.ASCII.GetBytes(DateTime.Now.ToString("G")))
-            );
+            string boundary = CreateBoundary();
 
             Hashtable args = this.Credentials;
             args["swid"] = Convert.ToString(Client.SoftwareVendorId);

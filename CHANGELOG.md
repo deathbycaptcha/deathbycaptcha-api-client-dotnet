@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### Changed
+- The package also targets `netstandard2.0` (version 4.7.2), so .NET
+  Framework consumers — ZennoPoster's `net48` projects among them — can
+  install it; the client builds on all four targets with the same
+  behavior, and the ZennoPoster snippets now serialize with the
+  client's own `SimpleJson` instead of `System.Text.Json`.
+
 ### Added
 - PuppeteerSharp reCAPTCHA v2 sample (`DBC_Examples/PuppeteerRecaptchaV2Example.cs`),
   its integration test, the Puppeteer workflow and `PUPPETEER_TESTS.md`.

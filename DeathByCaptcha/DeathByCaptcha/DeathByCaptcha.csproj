@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-    <TargetFrameworks>$(DeathByCaptchaLtsTargetFrameworks)</TargetFrameworks>
+    <TargetFrameworks>$(DeathByCaptchaPackageTargetFrameworks)</TargetFrameworks>
     <AssemblyName>DeathByCaptcha</AssemblyName>
     <RootNamespace>DeathByCaptcha</RootNamespace>
     <PackageId>DeathByCaptcha</PackageId>

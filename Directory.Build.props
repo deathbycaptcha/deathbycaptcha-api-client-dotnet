@@ -1,7 +1,11 @@
 <Project>
   <PropertyGroup>
-    <DeathByCaptchaVersion>4.7.1</DeathByCaptchaVersion>
+    <DeathByCaptchaVersion>4.7.2</DeathByCaptchaVersion>
     <DeathByCaptchaLtsTargetFrameworks>net6.0;net8.0;net10.0</DeathByCaptchaLtsTargetFrameworks>
+    <!-- The package also ships netstandard2.0: it is the only target a
+         .NET Framework consumer can load, which is what ZennoPoster's
+         net48 projects need. Tests and examples stay on the LTS list. -->
+    <DeathByCaptchaPackageTargetFrameworks>netstandard2.0;$(DeathByCaptchaLtsTargetFrameworks)</DeathByCaptchaPackageTargetFrameworks>
     <Version>$(DeathByCaptchaVersion)</Version>
     <VersionPrefix>$(DeathByCaptchaVersion)</VersionPrefix>
     <PackageVersion>$(DeathByCaptchaVersion)</PackageVersion>

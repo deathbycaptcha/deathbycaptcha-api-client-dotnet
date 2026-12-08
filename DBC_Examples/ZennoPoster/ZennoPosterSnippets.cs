@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-using System.Text.Json;
 
 using DeathByCaptcha;
 
@@ -64,7 +63,7 @@ namespace DeathByCaptcha.ZennoPoster
                 throw new ArgumentException("sitekey and pageurl are required.");
             }
 
-            string tokenParams = JsonSerializer.Serialize(new Dictionary<string, string>
+            string tokenParams = SimpleJson.Writer.Write(new Hashtable
             {
                 ["googlekey"] = sitekey,
                 ["pageurl"] = pageurl,
@@ -88,7 +87,7 @@ namespace DeathByCaptcha.ZennoPoster
                 throw new ArgumentException("sitekey and pageurl are required.");
             }
 
-            var fields = new Dictionary<string, string>
+            var fields = new Hashtable
             {
                 ["googlekey"] = sitekey,
                 ["pageurl"] = pageurl,
@@ -105,7 +104,7 @@ namespace DeathByCaptcha.ZennoPoster
             var data = new Hashtable
             {
                 ["type"] = 5,
-                ["token_params"] = JsonSerializer.Serialize(fields),
+                ["token_params"] = SimpleJson.Writer.Write(fields),
             };
 
             return Decode(data, timeout);
@@ -119,7 +118,7 @@ namespace DeathByCaptcha.ZennoPoster
                 throw new ArgumentException("sitekey and pageurl are required.");
             }
 
-            string turnstileParams = JsonSerializer.Serialize(new Dictionary<string, string>
+            string turnstileParams = SimpleJson.Writer.Write(new Hashtable
             {
                 ["sitekey"] = sitekey,
                 ["pageurl"] = pageurl,
@@ -144,7 +143,7 @@ namespace DeathByCaptcha.ZennoPoster
                 throw new ArgumentException("sitekey, pageurl, iv and context are required.");
             }
 
-            string wafParams = JsonSerializer.Serialize(new Dictionary<string, string>
+            string wafParams = SimpleJson.Writer.Write(new Hashtable
             {
                 ["sitekey"] = sitekey,
                 ["pageurl"] = pageurl,
